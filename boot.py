@@ -68,6 +68,8 @@ if not app.config.get("SQLALCHEMY_DATABASE_URI") and database_url:
 try:
     if "sale_html" not in app.blueprints:
         from adapters.input.flask_app.sale_pages_routes import sale_html
+import utils.transport
+import utils.session
         app.register_blueprint(sale_html)
         print("🧩 Blueprint 'sale_html' registrado correctamente.")
     else:
